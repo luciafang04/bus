@@ -1,5 +1,5 @@
-import Mapa from '../components/Mapa';
+import MapaClient from "../components/MapaClient";
 
 export default function Home() {
-  return <Mapa />;
+  return <MapaClient />;
 }

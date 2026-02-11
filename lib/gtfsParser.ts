@@ -2,11 +2,25 @@ import fs from "fs";
 import path from "path";
 import { parse } from "csv-parse/sync";
 
+type StopRow = {
+  stop_id: string;
+  stop_name: string;
+  stop_lat: string;
+  stop_lon: string;
+};
+
+type RouteRow = {
+  route_id: string;
+  route_short_name: string;
+  route_long_name: string;
+  route_type: string;
+};
+
 export function parseStops() {
   const filePath = path.join(process.cwd(), "data/gtfs/stops.txt");
   const fileContent = fs.readFileSync(filePath, "utf-8");
 
-  const records = parse(fileContent, {
+  const records = parse<StopRow>(fileContent, {
     columns: true,
     skip_empty_lines: true,
   });
@@ -29,7 +43,7 @@ export function parseRoutes() {
   const filePath = path.join(process.cwd(), "data/gtfs/routes.txt");
   const fileContent = fs.readFileSync(filePath, "utf-8");
 
-  const records = parse(fileContent, {
+  const records = parse<RouteRow>(fileContent, {
     columns: true,
     skip_empty_lines: true,
   });
