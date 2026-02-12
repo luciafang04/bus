@@ -3,8 +3,9 @@ import path from "path";
 import { parseStops, parseRoutes } from "./gtfsParser";
 
 function generateJSON() {
-  const stops = parseStops();
   const routes = parseRoutes();
+  const busRouteIds = new Set(Object.keys(routes));
+  const stops = parseStops(busRouteIds);
 
   const output = {
     stops,
